@@ -1,0 +1,10 @@
+.venv/*
+*.ai
+.vscode/*
+__pycache__/*
+*.pyc
+*.pyo
+*.pyd
+build/*
+dist/*
+logo/*

@@ -1,0 +1,5 @@
+aalink
+asyncio
+python-osc
+PySide6
+PyQt6

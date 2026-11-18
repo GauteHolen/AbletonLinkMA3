@@ -1,0 +1,6 @@
+# Setup in MA3
+Go to backup -> in / out and OSC tab
+Set the correct IP, typically local host at 127.0.0.1, and port 8000. Make sure you enable receive *YES* and receive commands *YES*.
+
+# SpeedScale in MA3
+To use the half and double tempo inside MA3, make sure the target SpeedMaster uses *Learn Respects Speed Scale*. If set to *Learn Ignores Speed Scale* then the OSC message will always overwrite the half or double tempo commands.
