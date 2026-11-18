@@ -25,23 +25,20 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pyinstaller
+          python -m pip install -r requirements-build.txt
 
       - name: Build application
-        run: |
-          pyinstaller --windowed \
-            --name AbletonLinkMA3 \
-            main.py
+        run: python -m PyInstaller --noconfirm AbletonLinkOSCSync.spec
 
       - name: Package application
         run: |
           cd dist
           ditto -c -k --sequesterRsrc \
-            --keepParent AbletonLinkMA3.app AbletonLinkMA3-macOS.zip
+            --keepParent AbletonLinkOSCSync.app AbletonLinkMA3-macOS.zip
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: dist/AbletonLinkMA3-macOS.zip

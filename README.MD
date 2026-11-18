@@ -38,6 +38,8 @@ Build on the operating system and architecture you intend to run on. The generat
 
 On macOS, if a file-provider or synchronized folder adds Finder metadata that prevents bundle signing, build to a local non-synchronized directory using `--distpath` and `--workpath`, then sign or notarize as appropriate for distribution.
 
+Pushing a tag beginning with `v` runs the GitHub Actions release workflow. It builds the same macOS bundle from the spec and uploads `AbletonLinkMA3-macOS.zip` to a GitHub release. The bundle is not Developer ID signed or notarized, so recipients may need to approve it in macOS security settings.
+
 ## Tests
 
 Run `QT_QPA_PLATFORM=offscreen python -m unittest discover -s tests` for the focused tests. Real Link peers and an MA3 console are needed to verify network interoperability.
