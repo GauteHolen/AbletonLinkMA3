@@ -11,7 +11,10 @@ permissions:
 
 jobs:
   build-macos:
-    runs-on: macos-latest
+    runs-on: macos-15
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
 
     steps:
       - name: Checkout
@@ -27,8 +30,17 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements-build.txt
 
+          # Pin Qt to a version supporting macOS 12+
+          python -m pip install --force-reinstall "PySide6==6.8.3"
+
+      - name: Verify Qt version
+        run: |
+          python -c "from PySide6.QtCore import qVersion; print('Qt:', qVersion())"
+          python -c "import PySide6; print('PySide6:', PySide6.__version__)"
+
       - name: Build application
-        run: python -m PyInstaller --noconfirm AbletonLinkOSCSync.spec
+        run: |
+          python -m PyInstaller --clean --noconfirm AbletonLinkOSCSync.spec
 
       - name: Package application
         run: |
