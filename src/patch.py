@@ -13,7 +13,7 @@ MAX_INTERVAL = 1000000
 MIN_MULTIPLIER = 0.01
 MAX_MULTIPLIER = 1000.0
 RESYNC_COMMANDS = ("FastSync",)
-ADJUST_COMMANDS = ("LearnSpeed",)
+ADJUST_COMMANDS = ("LearnSpeed","Learn", "ReSync", "FastSync",)
 
 
 @dataclass(frozen=True)
