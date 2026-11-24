@@ -7,8 +7,9 @@ from PySide6 import QtCore, QtWidgets
 from main import SyncWorker
 from network_interfaces import available_interfaces
 from patch import (
-    MAX_INTERVAL, MAX_MASTERS, MAX_MULTIPLIER, MAX_NUMBER, MIN_MULTIPLIER,
-    MasterConfig, Patch, load_patch, save_patch, validate,
+    ADJUST_COMMANDS, MAX_INTERVAL, MAX_MASTERS, MAX_MULTIPLIER, MAX_NUMBER,
+    MIN_MULTIPLIER, RESYNC_COMMANDS, MasterConfig, Patch, load_patch, save_patch,
+    validate,
 )
 
 HELP_FILE = Path(__file__).resolve().with_name("help.txt")
@@ -25,8 +26,8 @@ class MasterRow(QtWidgets.QGroupBox):
         self.number.setRange(1, MAX_NUMBER)
         self.number.setKeyboardTracking(False)
         self.number.setValue(config.number)
-        self.resync = self._commands("FastSync", config.resync_command)
-        self.adjust = self._commands("LearnSpeed", config.adjust_command)
+        self.resync = self._commands(RESYNC_COMMANDS, config.resync_command)
+        self.adjust = self._commands(ADJUST_COMMANDS, config.adjust_command)
         self.multiplier = QtWidgets.QDoubleSpinBox()
         self.multiplier.setRange(MIN_MULTIPLIER, MAX_MULTIPLIER)
         self.multiplier.setDecimals(4)
@@ -54,11 +55,10 @@ class MasterRow(QtWidgets.QGroupBox):
         remove.clicked.connect(lambda: self.remove_requested.emit(self))
 
     @staticmethod
-    def _commands(default, selected):
+    def _commands(commands, selected):
         combo = QtWidgets.QComboBox()
-        combo.addItem(default)
-        combo.addItem("Additional command (coming soon)")
-        combo.model().item(1).setEnabled(False)
+        for command in commands:
+            combo.addItem(command)
         combo.setCurrentText(selected)
         return combo
 

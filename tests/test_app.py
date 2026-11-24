@@ -29,6 +29,8 @@ class PatchTests(unittest.TestCase):
                 self.assertEqual(json.load(file)["version"], VERSION)
         self.assertEqual(command_address(""), "/cmd")
         self.assertEqual(command_address("/gma3"), "/gma3/cmd")
+        for command in ("LearnSpeed", "Learn", "ReSync", "FastSync"):
+            validate(Patch(masters=(MasterConfig(adjust_command=command),)))
 
     def test_invalid_patches(self):
         invalid = [
@@ -40,6 +42,7 @@ class PatchTests(unittest.TestCase):
             Patch(masters=(MasterConfig(multiplier=1.23456),)),
             Patch(masters=(MasterConfig(resync_beats=0),)),
             Patch(masters=(MasterConfig(resync_command="placeholder"),)),
+            Patch(masters=(MasterConfig(adjust_command="placeholder"),)),
         ]
         for patch in invalid:
             with self.subTest(patch=patch), self.assertRaises(ValueError):
@@ -471,7 +474,14 @@ class GuiTests(unittest.TestCase):
         self.assertIn("#36c65a", window.beat_light.styleSheet())
         window._light_off()
         self.assertIn("#777", window.beat_light.styleSheet())
-        self.assertFalse(window.rows[0].resync.model().item(1).isEnabled())
+        self.assertEqual(
+            [window.rows[0].resync.itemText(i) for i in range(window.rows[0].resync.count())],
+            ["FastSync"],
+        )
+        self.assertEqual(
+            [window.rows[0].adjust.itemText(i) for i in range(window.rows[0].adjust.count())],
+            ["LearnSpeed", "Learn", "ReSync", "FastSync"],
+        )
 
     def test_select_and_refresh_interfaces(self):
         window = self.window
