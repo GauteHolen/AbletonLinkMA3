@@ -2,6 +2,8 @@
 
 A desktop application that listens to Ableton Link beats and sends MA3 speedmaster commands over OSC.
 
+![Ableton Link to MA3 OSC screenshot](assets/screenshot.png)
+
 ## Run from source
 
 Install the packages in `requirements.txt` in a Python environment, then run:
