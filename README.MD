@@ -40,7 +40,9 @@ Build on the operating system and architecture you intend to run on. The generat
 
 On macOS, if a file-provider or synchronized folder adds Finder metadata that prevents bundle signing, build to a local non-synchronized directory using `--distpath` and `--workpath`, then sign or notarize as appropriate for distribution.
 
-Pushing a tag beginning with `v` runs the GitHub Actions release workflow. It builds the same macOS bundle from the spec and uploads `AbletonLinkMA3-macOS.zip` to a GitHub release. The bundle is not Developer ID signed or notarized, so recipients may need to approve it in macOS security settings.
+Pushing a tag beginning with `v` runs the GitHub Actions release workflow. It builds, Developer ID signs, and notarizes the macOS bundle, then uploads `AbletonLinkMA3-macOS.zip` to a GitHub release. This distributes the app through GitHub, not the Mac App Store.
+
+The workflow requires the repository secrets `APPLE_CERTIFICATE_BASE64` (a base64-encoded Developer ID Application `.p12` including its private key), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_API_KEY_BASE64` (a base64-encoded App Store Connect team API `.p8` key), `APPLE_KEY_ID`, and `APPLE_ISSUER_ID`. Keep the private keys and passwords secret. Local builds remain ad-hoc signed unless `MACOS_CODESIGN_IDENTITY` is set to a valid signing identity.
 
 ## Tests
 

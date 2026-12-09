@@ -1,4 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
+import os
 import sys
 
 
@@ -19,6 +20,7 @@ exe = EXE(
     pyz, a.scripts, [], exclude_binaries=True,
     name="AbletonLinkOSCSync", debug=False, bootloader_ignore_signals=False,
     strip=False, upx=True, console=False,
+    codesign_identity=os.environ.get("MACOS_CODESIGN_IDENTITY"),
 )
 coll = COLLECT(
     exe, a.binaries, a.datas, strip=False, upx=True, name="AbletonLinkOSCSync",
